@@ -2,6 +2,8 @@
 
 Ứng dụng Windows x64 để điều phối các tài khoản AI và công cụ sản xuất video theo dự án. Dữ liệu và các lần chạy được lưu trên máy.
 
+**Bắt đầu tại [Hướng dẫn sử dụng AI Office](HUONG_DAN_SU_DUNG.md)** để tải ứng dụng, tạo dự án đầu tiên và chọn cách chạy video.
+
 ## Mở ứng dụng
 
 1. Nếu có bản ZIP Windows x64, giải nén toàn bộ ZIP vào một thư mục rồi mở **AI Office.exe**. Để chạy từ kho mã nguồn, xem mục **Chạy từ mã nguồn**.
