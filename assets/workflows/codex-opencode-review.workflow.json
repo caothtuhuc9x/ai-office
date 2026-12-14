@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "name": "Codex soạn · OpenCode rà soát",
+  "steps": [
+    {
+      "id": "brief",
+      "kind": "input",
+      "label": "Nhập yêu cầu",
+      "description": "Nhập đề bài và các ràng buộc cần giữ.",
+      "position": {
+        "x": 0,
+        "y": 70
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "brief",
+          "label": "Yêu cầu công việc",
+          "type": "text"
+        }
+      ],
+      "config": {}
+    },
+    {
+      "id": "prepare",
+      "kind": "agent",
+      "label": "Codex · Soạn phương án",
+      "description": "Codex viết bản đề xuất Markdown để chuyển cho OpenCode.",
+      "position": {
+        "x": 276,
+        "y": 70
+      },
+      "inputs": [
+        {
+          "id": "brief",
+          "label": "Yêu cầu công việc",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "proposal",
+          "label": "Phương án do Codex soạn",
+          "type": "file"
+        }
+      ],
+      "config": {
+        "engine": "codex",
+        "prompt": "Soạn một phương án ngắn theo yêu cầu, nêu giả định và các bước kiểm chứng. Viết phương án bằng tiếng Việt vào proposal.md trong thư mục lần chạy. Trả outputs.proposal là proposal.md."
+      }
+    },
+    {
+      "id": "review",
+      "kind": "agent",
+      "label": "OpenCode · Rà soát",
+      "description": "Đọc phương án của Codex và ghi góp ý.",
+      "position": {
+        "x": 552,
+        "y": 70
+      },
+      "inputs": [
+        {
+          "id": "proposal",
+          "label": "Phương án do Codex soạn",
+          "type": "file"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "review",
+          "label": "Nhận xét của OpenCode",
+          "type": "file"
+        }
+      ],
+      "config": {
+        "engine": "opencode",
+        "prompt": "Đọc tệp proposal được chuyển từ Codex. Viết nhận xét bằng tiếng Việt, chỉ ra điều còn thiếu hoặc điểm có thể kiểm tra. Lưu review.md trong thư mục lần chạy và trả outputs.review là review.md."
+      }
+    },
+    {
+      "id": "approve",
+      "kind": "approval",
+      "label": "Duyệt hai bản",
+      "description": "Đọc cả phương án lẫn nhận xét trước khi bàn giao.",
+      "position": {
+        "x": 828,
+        "y": 70
+      },
+      "inputs": [
+        {
+          "id": "proposal",
+          "label": "Phương án do Codex soạn",
+          "type": "file"
+        },
+        {
+          "id": "review",
+          "label": "Nhận xét của OpenCode",
+          "type": "file"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "proposal",
+          "label": "Phương án do Codex soạn",
+          "type": "file"
+        },
+        {
+          "id": "review",
+          "label": "Nhận xét của OpenCode",
+          "type": "file"
+        }
+      ],
+      "config": {
+        "reviseStepId": "prepare"
+      }
+    },
+    {
+      "id": "deliver",
+      "kind": "output",
+      "label": "Bàn giao",
+      "description": "Mở phương án và nhận xét đã duyệt.",
+      "position": {
+        "x": 1104,
+        "y": 70
+      },
+      "inputs": [
+        {
+          "id": "proposal",
+          "label": "Phương án do Codex soạn",
+          "type": "file"
+        },
+        {
+          "id": "review",
+          "label": "Nhận xét của OpenCode",
+          "type": "file"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "proposal",
+          "label": "Phương án do Codex soạn",
+          "type": "file"
+        },
+        {
+          "id": "review",
+          "label": "Nhận xét của OpenCode",
+          "type": "file"
+        }
+      ],
+      "config": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "brief-prepare-brief",
+      "source": "brief",
+      "target": "prepare",
+      "sourcePort": "brief",
+      "targetPort": "brief"
+    },
+    {
+      "id": "prepare-review-proposal",
+      "source": "prepare",
+      "target": "review",
+      "sourcePort": "proposal",
+      "targetPort": "proposal"
+    },
+    {
+      "id": "prepare-approve-proposal",
+      "source": "prepare",
+      "target": "approve",
+      "sourcePort": "proposal",
+      "targetPort": "proposal"
+    },
+    {
+      "id": "review-approve-review",
+      "source": "review",
+      "target": "approve",
+      "sourcePort": "review",
+      "targetPort": "review"
+    },
+    {
+      "id": "approve-deliver-proposal",
+      "source": "approve",
+      "target": "deliver",
+      "sourcePort": "proposal",
+      "targetPort": "proposal"
+    },
+    {
+      "id": "approve-deliver-review",
+      "source": "approve",
+      "target": "deliver",
+      "sourcePort": "review",
+      "targetPort": "review"
+    }
+  ]
+}
