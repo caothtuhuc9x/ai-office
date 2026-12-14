@@ -1,0 +1,29 @@
+node_modules/
+dist/
+out/
+coverage/
+test-results/
+
+# Local projects and authentication
+.ai-office/
+.claude/
+.codex/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db-wal
+*.db-shm
+auth.json
+auth.json.*
+.credentials.json
+credentials.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+
+# Local Python environments
+.venv*/
+__pycache__/
